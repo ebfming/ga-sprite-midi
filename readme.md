@@ -1,25 +1,24 @@
-
 # 📦 extract_packed_music
 
-从老游戏资源包中提取音乐资源（如 `MID_`、`MDS_`），支持批量扫描和简单格式识别。
+Extract music assets (e.g., `MID_`, `MDS_`) from legacy game resource files, with support for batch scanning and basic format detection.
 
-适用于类似 **Demonstar** 风格的资源文件结构。
-
----
-
-## ✨ 功能特性
-
-* 🔍 自动扫描目录中的资源包文件（`.glb`, `.ifr`, `.dat`, `.pak`）
-* 🎵 提取指定前缀的音乐资源（默认：`MID_`, `MDS_`）
-* 📁 自动按文件分类输出
-* 🧠 简单格式识别（`mid` / `rmi` / `wav` 等）
-* 🔄 支持将 `.rmi` 转换为 `.mid`
+Designed for resource formats similar to **Demonstar-style archives**.
 
 ---
 
-## 🚀 使用方法
+## ✨ Features
 
-### 1. 扫描当前目录并提取音乐
+* 🔍 Automatically scan resource files (`.glb`, `.ifr`, `.dat`, `.pak`) in a directory
+* 🎵 Extract music entries with specific prefixes (default: `MID_`, `MDS_`)
+* 📁 Organize output files by source file
+* 🧠 Basic file type detection (`mid`, `rmi`, `wav`, etc.)
+* 🔄 Optional conversion from `.rmi` to `.mid`
+
+---
+
+## 🚀 Usage
+
+### 1. Scan current directory and extract music
 
 ```bash
 python extract_packed_music.py --root . --out extracted_music_batch --convert-rmi
@@ -27,7 +26,7 @@ python extract_packed_music.py --root . --out extracted_music_batch --convert-rm
 
 ---
 
-### 2. 只处理指定文件
+### 2. Process specific files only
 
 ```bash
 python extract_packed_music.py --input Game.glb Game3.glb --out out_music
@@ -35,7 +34,7 @@ python extract_packed_music.py --input Game.glb Game3.glb --out out_music
 
 ---
 
-### 3. 仅提取指定前缀
+### 3. Extract only specific prefixes
 
 ```bash
 python extract_packed_music.py --input Game3.glb --prefix MID_
@@ -43,20 +42,20 @@ python extract_packed_music.py --input Game3.glb --prefix MID_
 
 ---
 
-## ⚙️ 参数说明
+## ⚙️ Arguments
 
-| 参数              | 说明                               |
-| --------------- | -------------------------------- |
-| `--input`       | 指定输入文件（可多个）                      |
-| `--root`        | 扫描目录（默认当前目录）                     |
-| `--out`         | 输出目录（默认 `extracted_music_batch`） |
-| `--ext`         | 扫描的文件扩展名                         |
-| `--prefix`      | 过滤条目前缀（默认 `MID_ MDS_`）           |
-| `--convert-rmi` | 是否将 `.rmi` 转为 `.mid`             |
+| Argument        | Description                                              |
+| --------------- | -------------------------------------------------------- |
+| `--input`       | Input files (multiple supported)                         |
+| `--root`        | Root directory for scanning (default: current directory) |
+| `--out`         | Output directory (default: `extracted_music_batch`)      |
+| `--ext`         | File extensions to scan                                  |
+| `--prefix`      | Entry name prefixes to filter (default: `MID_ MDS_`)     |
+| `--convert-rmi` | Convert `.rmi` files to `.mid`                           |
 
 ---
 
-## 📂 输出结构
+## 📂 Output Structure
 
 ```text
 extracted_music_batch/
@@ -70,24 +69,24 @@ extracted_music_batch/
 
 ---
 
-## 🧩 支持的格式识别
+## 🧩 Supported Format Detection
 
 * MIDI (`.mid`)
 * RIFF MIDI (`.rmi`)
 * WAV (`.wav`)
-* 其他二进制（`.bin`）
+* Other binary files (`.bin`)
 
 ---
 
-## ⚠️ 注意事项
+## ⚠️ Notes
 
-* 该工具基于特定资源结构，可能不适用于所有游戏
-* 提取结果依赖启发式判断，可能存在误判
-* 大文件扫描可能耗时较长
+* This tool relies on a specific archive structure and may not work for all games
+* Extraction is based on heuristic detection and may produce false positives
+* Scanning large files may take time
 
 ---
 
-## 📜 许可证
+## 📜 License
 
 This project is licensed under the MIT License.
 
